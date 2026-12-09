@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build All Four Projects — Visual Guide</title>
+<meta name="description" content="Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, and Clearpath — plus how to install and connect Hermes Agent.">
+<style>
+  :root{
+    --ink:#14201a; --ink2:#3d4a41; --muted:#6f7468;
+    --cream:#f4efe4; --paper:#fbf8f0; --card:#fffdf8;
+    --pine:#233d2e; --pine2:#2e4d3b; --brass:#a97f30; --brass2:#c9a465;
+    --line:#e2d9c6; --shadow:0 1px 2px rgba(20,32,26,.05),0 18px 40px -28px rgba(20,32,26,.45);
+    --radius:18px;
+    --font:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--brass)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:90px}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:600}
+  h1{font-family:var(--display);font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:-.02em}
+  h2{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.01em}
+  h3{font-size:1.1rem}
+  p{margin:0 0 1em}
+  .muted{color:var(--muted)}
+  .small{font-size:.9rem}
+  code,.mono{font-family:var(--mono);font-size:.92em;background:rgba(169,127,48,.12);padding:.1em .35em;border-radius:5px}
+  pre{background:var(--pine);color:#efe8d8;padding:16px 18px;border-radius:12px;overflow:auto;font-size:.86rem;line-height:1.55;margin:0 0 1em}
+  pre code{background:none;padding:0;color:inherit;font-size:.86rem}
+  .eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:0 0 .6rem}
+  header.hero{background:
+      radial-gradient(900px 420px at 85% -10%, rgba(201,164,101,.22), transparent 60%),
+      radial-gradient(700px 380px at 0% 0%, rgba(35,61,46,.18), transparent 55%),
+      var(--pine);color:#f4efe4;padding:72px 0 64px;border-bottom:1px solid rgba(0,0,0,.15)}
+  header.hero h1{color:#fbf8f0;max-width:900px}
+  header.hero .lede{font-size:1.12rem;max-width:760px;color:#dfe6d9}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn.brass{background:var(--brass2);color:#1b241c}
+  .btn.ghost{border-color:rgba(244,239,228,.35);color:#f4efe4}
+  .btn:hover{transform:translateY(-1px)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:.86rem;color:#c9d2c4}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#7fc98f;display:inline-block}
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(244,239,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:0}
+  nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:.86rem}
+  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink2);font-weight:500}
+  nav.toc a:hover{color:var(--brass)}
+  main{padding:56px 0 20px}
+  .grid{display:grid;gap:18px}
+  .grid.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h3{margin-top:0}
+  .card .linkline{font-size:.86rem}
+  .system{margin:70px 0 10px;padding-top:34px;border-top:2px solid var(--line)}
+  .system-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:18px}
+  .system-head .num{font-family:var(--display);font-size:4.4rem;line-height:.8;color:rgba(169,127,48,.28)}
+  figure{margin:0 0 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  figure img{width:100%}
+  figcaption{padding:12px 18px;font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);background:#fffdf8}
+  figcaption strong{color:var(--ink)}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+  @media (max-width:860px){.two{grid-template-columns:1fr}.system-head{grid-template-columns:1fr}.system-head .num{font-size:3rem}}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0 0 1.2em}
+  .steps>li{counter-increment:step;position:relative;padding:0 0 16px 44px;margin:0}
+  .steps>li::before{content:counter(step);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--pine);color:#f4efe4;display:grid;place-items:center;font-size:.82rem;font-weight:700}
+  .steps>li::after{content:"";position:absolute;left:13px;top:32px;bottom:0;width:1px;background:var(--line)}
+  .steps>li:last-child::after{display:none}
+  .steps strong{display:block}
+  .callout{background:#fff3d6;border:1px solid #e7d3a4;border-left:5px solid var(--brass);border-radius:12px;padding:14px 18px;margin:0 0 1.2em;font-size:.94rem}
+  .callout strong{color:#6b4a10}
+  .callout.dark{background:#0f1a13;color:#dfe6d8;border-color:#233d2e;border-left-color:var(--brass2)}
+  .callout.dark strong{color:var(--brass2)}
+  table{width:100%;border-collapse:collapse;margin:0 0 1.4em;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#efe6d3;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(35,61,46,.09);color:var(--pine);font-size:.76rem;font-weight:700;white-space:nowrap}
+  .pill.gold{background:rgba(169,127,48,.14);color:#6b4a10}
+  .checklist{list-style:none;padding:0;margin:0 0 1.4em}
+  .checklist li{padding:7px 0 7px 32px;position:relative}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--pine);font-weight:800}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:760px){.split{grid-template-columns:1fr}}
+  .kbd{font-family:var(--mono);font-size:.85em;background:#efe6d3;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+  footer{background:var(--pine);color:#c9d2c4;padding:48px 0;margin-top:70px;font-size:.88rem}
+  footer a{color:#f4efe4}
+  footer h2{color:#f4efe4;font-size:1.4rem}
+  .top{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;color:#f4efe4;text-decoration:none;font-size:.86rem}
+  .top:hover{color:var(--brass2)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--brass2)">Portfolio build guide · December 2026</p>
+    <h1>How to build, run, and ship all four projects — with screenshots.</h1>
+    <p class="lede">A visual, step-by-step guide to the Matriot Guest App, NorthStar Payments, Ironwood, and Clearpath: what each one is, how it is built, how to run it locally, how to change it, how to deploy it to GitHub Pages, and how to verify it. It also covers installing Hermes Agent and connecting it to an external model endpoint.</p>
+    <div class="hero-actions">
+      <a class="btn brass" href="#systems">Jump to the projects</a>
+      <a class="btn ghost" href="#hermes">Hermes Agent setup</a>
+      <a class="btn ghost" href="#gitbook">GitBook steps</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="dot"></i> 4 projects</span>
+      <span>Static HTML · CSS · vanilla JS</span>
+      <span>No build step</span>
+      <span>Live on GitHub Pages</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#systems">The four projects</a>
+    <a href="#matriot">01 · Matriot Guest App</a>
+    <a href="#northstar">02 · NorthStar Payments</a>
+    <a href="#ironwood">03 · Ironwood</a>
+    <a href="#clearpath">04 · Clearpath</a>
+    <a href="#hermes">Hermes Agent</a>
+    <a href="#gitbook">GitBook</a>
+    <a href="#pages">GitHub Pages</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <div class="callout">
+    <strong>How to use this guide.</strong> Each project section follows the same shape: what you are looking at → how it is built → how to create it → how to run it → how to customize it → how to deploy it → how to verify it. The screenshots are live captures of the deployed sites, so what you see is what is shipping. Commands are for Windows PowerShell; the same commands work in macOS/Linux with minor path changes.
+  </div>
+
+  <h2 id="systems">The four projects at a glance</h2>
+  <div class="grid cards">
+    <div class="card">
+      <span class="pill gold">Guest app</span>
+      <h3>Matriot Guest App</h3>
+      <p class="small">An interactive prototype for the Marriott Savannah Riverfront: book a room, check in, unlock with a digital key, order dinner, and ask the concierge — with live weather and a real map.</p>
+      <p class="small mono">henrimety.github.io/matriot-guest-app</p>
+    </div>
+    <div class="card">
+      <span class="pill">Payments</span>
+      <h3>NorthStar Payments</h3>
+      <p class="small">A marketing site for a fictional interchange-plus payments company, plus an interactive merchant app: statement review, test payments, ledger, disputes, and concierge chat.</p>
+      <p class="small mono">henrimety.github.io/northstar-payments</p>
+    </div>
+    <div class="card">
+      <span class="pill">Consulting</span>
+      <h3>Ironwood</h3>
+      <p class="small">An AI &amp; cloud consulting practice site with a scored diagnostic, a cost calculator, a team page, an FAQ, a chat assistant, and a contact form.</p>
+      <p class="small mono">henrimety.github.io/ironwood</p>
+    </div>
+    <div class="card">
+      <span class="pill">Tax prototype</span>
+      <h3>Clearpath</h3>
+      <p class="small">A single-file 2025 federal tax-filing UX prototype: W-2 boxes, Schedule C, interest, deductions, the Child Tax Credit, and a results/print flow with a simulated e-file.</p>
+      <p class="small mono">henrimety.github.io/tax-services-app</p>
+    </div>
+  </div>
+
+  <div class="callout dark">
+    <strong>Before you start.</strong> You need a browser, a code editor (VS Code is fine), Git installed, and Python 3 installed for the local preview command. All four projects are static: there is no database, no server-side code, and no build step. The only external services are fonts, the map tiles, weather (Matriot), and the payment/demo data baked into the apps.
+  </div>
+
+  <h2 id="matriot">01 · Matriot Guest App</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">System 01 · Single-file guest experience</p>
+      <h3>Marriott Savannah Riverfront guest prototype</h3>
+      <p class="muted small" style="margin:0">Live: <a href="https://henrimety.github.io/matriot-guest-app/">henrimety.github.io/matriot-guest-app</a> · Repo: <span class="mono">henrimety/matriot-guest-app</span> (branch <span class="mono">main</span>)</p>
+    </div>
+    <div class="num">01</div>
+  </div>
+
+  <figure>
+    <img src="assets/01-matriot-hero.png" alt="Matriot Guest App home screen showing the Savannah riverfront hero and stay navigation">
+    <figcaption><strong>What you are looking at.</strong> The Matriot app opens on a dark pine hero with the Savannah Riverfront property name, a live weather strip, and the primary journey actions. It is a UX prototype, not the official Marriott app.</figcaption>
+  </figure>
+
+  <h3>What you are looking at</h3>
+  <p>The app is organised around a guest journey rather than a menu:</p>
+  <div class="grid cards">
+    <div class="card"><h3>Stay</h3><p>Photo hero, live Savannah weather (Open-Meteo), a reservation with real December 2026 room rates, a digital key you can tap, and live order/request status.</p></div>
+    <div class="card"><h3>Explore</h3><p>Four room types — 2 Queen $182, King $224, River View $259 — an Executive Suite quote card, and an interactive OpenStreetMap of the property, River Street, City Market, and Forsyth Park.</p></div>
+    <div class="card"><h3>Order</h3><p>In-room dining through Blue Savannah Bistro and the Atrium Bar, with a cart and a live kitchen tracker.</p></div>
+    <div class="card"><h3>Concierge</h3><p>A chat that actually acts: send towels, set late checkout, book Magnolia Spa, quote a suite, answer with live weather, and create real requests in the app state.</p></div>
+    <div class="card"><h3>Account</h3><p>Bonvoy-style profile, stays, order history, persisted preferences, and a demo reset.</p></div>
+  </div>
+
+  <h3>How it is built</h3>
+  <table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">index.html</td><td>The whole app: HTML structure, CSS, and JavaScript in one file. No framework, no build step.</td></tr>
+      <tr><td class="mono">og-image.png</td><td>Social preview image for shared links.</td></tr>
+      <tr><td class="mono">README.md</td><td>Project overview and run notes.</td></tr>
+    </tbody>
+  </table>
+  <p>It uses Leaflet 1.9.4 from unpkg (SRI-pinned), Google Fonts, OpenStreetMap tiles, Open-Meteo for weather, and Unsplash photos. State lives in <span class="mono">localStorage</span>, so it persists between visits; <strong>Account → Reset prototype</strong> clears it.</p>
+
+  <h3>How to create it</h3>
+  <ol class="steps">
+    <li><strong>Create a public repo</strong> named <span class="mono">matriot-guest-app</span> on GitHub.</li>
+    <li><strong>Add <span class="mono">index.html</span></strong> as the only required file, plus <span class="mono">og-image.png</span> if you want the social preview. The app is self-contained, so one file is the whole application.</li>
+    <li><strong>Open it locally.</strong> Double-click <span class="mono">index.html</span>, or serve the folder: <span class="mono">py -m http.server 8000</span>, then open <span class="mono">http://localhost:8000</span>.</li>
+    <li><strong>Expect internet access.</strong> The fonts, map tiles, weather call, and photos load from CDNs/external services; offline, the shell still runs but the map and weather will not.</li>
+    <li><strong>Deploy.</strong> In the repo: <strong>Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, folder: / (root) → Save</strong>. The site appears at <span class="mono">https://henrimety.github.io/matriot-guest-app/</span> after a short build.</li>
+    <li><strong>Verify.</strong> Reload the live URL, confirm the weather strip and map render, tap a concierge action, then reset from Account.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Where to customise.</strong> Search the file for <span class="mono">General McIntosh</span> (property name/address), <span class="mono">182</span>, <span class="mono">224</span>, <span class="mono">259</span> (room rates), and <span class="mono">32.08</span> / <span class="mono">81.09</span> (Savannah coordinates used for weather and map). Change the values, save, and refresh. Because everything is in one file, keep a backup before large edits.
+  </div>
+
+  <figure>
+    <img src="assets/02-matriot-stay.png" alt="Matriot Guest App stay section with room options and booking actions">
+    <figcaption><strong>The Stay view.</strong> Room cards, rates, and the booking flow. The same file drives the Explore, Order, Concierge, and Account views.</figcaption>
+  </figure>
+
+  <h3>Run it, deploy it, verify it — in one line each</h3>
+  <ul>
+    <li><strong>Run:</strong> <span class="mono">py -m http.server 8000</span> in the repo folder, then open <span class="mono">localhost:8000</span>.</li>
+    <li><strong>Deploy:</strong> push to <span class="mono">main</span>; GitHub Pages rebuilds from the root folder.</li>
+    <li><strong>Verify:</strong> live URL returns 200, no console errors, weather and map load, a concierge action changes the UI, reset clears storage.</li>
+  </ul>
+
+  <h2 id="northstar">02 · NorthStar Payments</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">System 02 · Marketing site + merchant app</p>
+      <h3>NorthStar Payments</h3>
+      <p class="muted small" style="margin:0">Live: <a href="https://henrimety.github.io/northstar-payments/">/northstar-payments/</a> · App: <span class="mono">/merchant-app.html</span> · Repo: <span class="mono">henrimety/northstar-payments</span> (branch <span class="mono">master</span>)</p>
+    </div>
+    <div class="num">02</div>
+  </div>
+
+  <figure>
+    <img src="assets/03-northstar-hero.png" alt="NorthStar Payments marketing homepage with the interchange-plus pitch">
+    <figcaption><strong>The marketing site.</strong> A clear interchange-plus pitch, a savings calculator, pricing, features, an API section, and a quote form that opens the visitor's email app with a pre-filled message.</figcaption>
+  </figure>
+
+  <h3>What you are looking at</h3>
+  <p>NorthStar is a fictional payments company. The site sells transparent interchange-plus pricing: <strong>0.25% + $0.10</strong> on top of interchange, with no statement fee, no PCI penalty fee, and no early-termination fee on standard accounts. The marketing site includes a calculator that compares the visitor's current effective rate with NorthStar's assumptions (1.80% interchange + 0.25% + $0.10 per transaction), an API/endpoint section, and a quote form.</p>
+  <p><span class="mono">merchant-app.html</span> is a separate interactive prototype: statement review, a test-payment flow, a ledger, funding/status steps, concierge chat, account preferences, and an endpoint table covering payments, refunds, disputes, transfers, and webhooks. It is demo data only — no card numbers are collected or stored.</p>
+
+  <figure>
+    <img src="assets/04-northstar-pricing.png" alt="NorthStar Payments pricing and savings calculator section">
+    <figcaption><strong>Pricing you can read.</strong> The calculator takes monthly volume, average sale, and the current effective rate, then shows the estimated yearly saving. The math lives in <span class="mono">site.js</span>.</figcaption>
+  </figure>
+
+  <h3>How it is built</h3>
+  <table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">index.html</td><td>Marketing page: hero, calculator, pricing, features, API/code tabs, endpoint table, FAQ, quote form, dialogs.</td></tr>
+      <tr><td class="mono">site.css</td><td>Marketing page styles.</td></tr>
+      <tr><td class="mono">site.js</td><td>Calculators, quote-form validation and mailto building, code tabs, mobile menu, dialogs, year.</td></tr>
+      <tr><td class="mono">hero.webp</td><td>Hero image used by the marketing page.</td></tr>
+      <tr><td class="mono">merchant-app.html</td><td>Merchant app shell and layout.</td></tr>
+      <tr><td class="mono">app.css</td><td>Merchant app styles.</td></tr>
+      <tr><td class="mono">app.js</td><td>Merchant app state and screens: statement, payments, concierge, account, test payments, ledger, disputes table.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How to create it</h3>
+  <ol class="steps">
+    <li><strong>Create a public repo</strong> named <span class="mono">northstar-payments</span>.</li>
+    <li><strong>Add the seven files</strong> at the repo root: the marketing page and its CSS/JS/hero, plus the merchant app and its CSS/JS. Keeping them at the root is what makes both URLs work.</li>
+    <li><strong>Run locally</strong> with <span class="mono">py -m http.server 8000</span> and open <span class="mono">http://localhost:8000/</span> for the marketing site and <span class="mono">http://localhost:8000/merchant-app.html</span> for the app. Use a local server rather than double-clicking the HTML; some browser security rules are stricter on <span class="mono">file://</span>.</li>
+    <li><strong>Deploy</strong> with <strong>Settings → Pages → main / (root) → Save</strong>. Both routes serve from the same Pages site.</li>
+    <li><strong>Test the two main journeys:</strong> change the calculator inputs and watch the savings figure update; submit the quote form (it opens your mail client); in the merchant app, switch tabs and create a test payment.</li>
+    <li><strong>Verify the hero image</strong> loads and there are no console errors — a missing <span class="mono">hero.webp</span> is the most common cosmetic break.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Where to customise the pricing.</strong> Open <span class="mono">site.js</span> and change the constants at the top: <span class="mono">INTERCHANGE = 0.018</span>, <span class="mono">MARKUP_RATE = 0.0025</span>, <span class="mono">FIXED_FEE = 0.10</span>, and <span class="mono">CONTACT_EMAIL</span>. Those values drive both calculators and the quote email. Update the matching copy in <span class="mono">index.html</span> so the page and the math stay in sync. Merchant demo data lives in <span class="mono">app.js</span>.
+  </div>
+
+  <figure>
+    <img src="assets/05-northstar-merchant.png" alt="NorthStar Payments merchant application with statement, payment, and account views">
+    <figcaption><strong>The merchant app.</strong> A separate route, same repo. It is a UX prototype with demo data and a simulated payment-to-settle flow.</figcaption>
+  </figure>
+
+  <h2 id="ironwood">03 · Ironwood — AI &amp; Cloud Consulting</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">System 03 · Practice site with interactive tools</p>
+      <h3>Ironwood</h3>
+      <p class="muted small" style="margin:0">Live: <a href="https://henrimety.github.io/ironwood/">henrimety.github.io/ironwood</a> · Repo: <span class="mono">henrimety/ironwood</span> (branch <span class="mono">main</span>)</p>
+    </div>
+    <div class="num">03</div>
+  </div>
+
+  <figure>
+    <img src="assets/06-ironwood-hero.png" alt="Ironwood AI and cloud consulting homepage">
+    <figcaption><strong>The Ironwood site.</strong> A consulting practice homepage with a clear positioning, services, a diagnostic, a cost calculator, team, FAQ, and a chat assistant.</figcaption>
+  </figure>
+
+  <h3>What you are looking at</h3>
+  <p>Ironwood positions itself as an independent AI and cloud consulting practice for mid-market companies. The page covers where AI and cloud actually pay, the working process, a <strong>scored diagnostic</strong> (answers produce a score out of 100 and a band, with dimension breakdowns), a <strong>cost calculator</strong> for idle/region/headroom scenarios, a team page (Adebowale Olofintuyi, Jerry Emetulu, Doyin Oke), an FAQ, a chat assistant, and a contact form that opens a pre-filled email to the practice address.</p>
+
+  <h3>How it is built</h3>
+  <table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">index.html</td><td>Full page: header, services, diagnostic, calculator, team, FAQ, contact, chat.</td></tr>
+      <tr><td class="mono">styles.css</td><td>All visual design, layout, responsive rules, and animations.</td></tr>
+      <tr><td class="mono">app.js</td><td>Diagnostic logic and scoring, cost calculations, team/service data, chat assistant, contact form, mobile menu, scroll effects.</td></tr>
+      <tr><td class="mono">preview.html</td><td>A standalone, self-contained preview copy (inline CSS/JS). Useful for sharing one file; not linked from the live site.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How to create it</h3>
+  <ol class="steps">
+    <li><strong>Create a public repo</strong> named <span class="mono">ironwood</span>.</li>
+    <li><strong>Add <span class="mono">index.html</span>, <span class="mono">styles.css</span>, and <span class="mono">app.js</span></strong> at the root. The page loads the CSS and JS relatively, so the file names and locations must match.</li>
+    <li><strong>Run locally</strong> by opening <span class="mono">index.html</span>, or serve the folder with <span class="mono">py -m http.server 8000</span>. The site works from either, but the local server avoids path quirks.</li>
+    <li><strong>Deploy</strong> with <strong>Settings → Pages → main / (root) → Save</strong>.</li>
+    <li><strong>Exercise the interactive parts:</strong> run the diagnostic to the end and check the score/band; move the cost-calculator sliders and check the output; open the chat assistant and send a message; submit the contact form and confirm the email opens.</li>
+    <li><strong>Decide about <span class="mono">preview.html</span>.</strong> It is a standalone copy. If it is current, commit it deliberately; if it is a scratch export, remove it so the repo matches what is deployed.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Where to customise.</strong> Team names and bios are in <span class="mono">index.html</span>. Service definitions and diagnostic questions live in <span class="mono">app.js</span>. The contact email appears in the <span class="mono">mailto:</span> links in <span class="mono">app.js</span>. Styling is in <span class="mono">styles.css</span>. Keep the element IDs the JavaScript queries (for example the diagnostic form and contact fields) if you restructure the HTML.
+  </div>
+
+  <figure>
+    <img src="assets/07-ironwood-services.png" alt="Ironwood services section listing the five places the practice works">
+    <figcaption><strong>The services section.</strong> The page is content-heavy; the diagnostic and calculator are the interactive parts that make it more than a brochure.</figcaption>
+  </figure>
+
+  <h2 id="clearpath">04 · Clearpath — Tax Filing Prototype</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">System 04 · Single-file tax estimator</p>
+      <h3>Clearpath</h3>
+      <p class="muted small" style="margin:0">Live: <a href="https://henrimety.github.io/tax-services-app/">henrimety.github.io/tax-services-app</a> · Repo: <span class="mono">henrimety/tax-services-app</span> (branch <span class="mono">master</span>)</p>
+    </div>
+    <div class="num">04</div>
+  </div>
+
+  <figure>
+    <img src="assets/08-clearpath-hero.png" alt="Clearpath tax filing prototype homepage">
+    <figcaption><strong>Clearpath.</strong> A plain-language tax-filing UX prototype that walks you through dependents, business income, interest, deductions, and credits, then shows a 2025 federal estimate.</figcaption>
+  </figure>
+
+  <h3>What you are looking at</h3>
+  <p>Clearpath answers plain-language questions and calculates a 2025 federal estimate. It includes a W-2 builder (Box 1 and Box 2 up front; Boxes 3–20 expandable, including Social Security/Medicare withholding and state/local boxes), Schedule C business income with an editable expense list, other income, standard vs. itemized deductions (SALT capped at $10,000), the Child Tax Credit ($2,200 per qualifying child under 17), a simplified self-employment tax estimate (15.3% on 92.35% of net profit, with half above the line), a review screen, a results summary, print/PDF, and a clearly labelled simulated e-file.</p>
+  <div class="callout">
+    <strong>Read the limits before you rely on the numbers.</strong> This is a demonstration, not tax software. It covers 2025 federal brackets, the standard deduction, the Child Tax Credit, and a simplified self-employment estimate only. It does not do state tax, credit phaseouts, other credits, business-loss limits, or anything the IRS would require in a real return. No data is collected or stored, and no return is transmitted. It is not tax advice.
+  </div>
+
+  <h3>How it is built</h3>
+  <table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">index.html</td><td>The entire app: questions, inputs, calculations, review, results, print/PDF, and the simulated e-file. One file, no build step.</td></tr>
+      <tr><td class="mono">README.md</td><td>Feature summary, run instructions, and scope/limitations.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How to create it</h3>
+  <ol class="steps">
+    <li><strong>Create a public repo</strong> named <span class="mono">tax-services-app</span>.</li>
+    <li><strong>Add <span class="mono">index.html</span></strong> (the whole app) and a <span class="mono">README.md</span>.</li>
+    <li><strong>Run it locally</strong> by opening <span class="mono">index.html</span>, or with <span class="mono">py -m http.server 8000</span>. Because it is a single file, double-clicking is fine.</li>
+    <li><strong>Deploy</strong> with <strong>Settings → Pages → main / (root) → Save</strong> (the default branch here is <span class="mono">master</span>).</li>
+    <li><strong>Walk a sample return:</strong> enter a simple W-2-only case, check the refund/balance-due result, then add a Schedule C loss or a child and see how the estimate changes. Print/PDF and the simulated e-file should be reachable from the results view.</li>
+    <li><strong>Check the math manually</strong> for one case against the 2025 brackets and the standard deduction. If you change a tax constant, re-run that check.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Where to customise.</strong> Search <span class="mono">index.html</span> for <span class="mono">2025</span>, <span class="mono">bracket</span>, <span class="mono">standardDeduction</span>, and <span class="mono">childCredit</span> to find the tax constants. Change a value, save, and refresh. Keep the README's limitations section accurate if you add features.
+  </div>
+
+  <figure>
+    <img src="assets/09-clearpath-income.png" alt="Clearpath income and deduction input sections">
+    <figcaption><strong>The income and deduction flows.</strong> The app expands progressively, so the visitor only sees the questions relevant to their situation.</figcaption>
+  </figure>
+
+  <h2 id="hermes">Install, run, and connect Hermes Agent</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">Optional but useful</p>
+      <h3>Hermes Agent — install, run, and point it at an external endpoint</h3>
+      <p class="muted small" style="margin:0">Hermes is Nous Research's open-source agent. It runs in a terminal, as a desktop app, or on messaging surfaces, and works with many LLM providers — including any OpenAI-compatible endpoint.</p>
+    </div>
+  </div>
+
+  <h3>1. Install it</h3>
+  <table>
+    <thead><tr><th>Platform</th><th>Easiest path</th><th>Command / note</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Windows 11 22H2+</strong></td><td>Microsoft Store, or the signed MSIX/<code>.appinstaller</code> bundle</td><td>Open the package and install. For a source/CLI install, run PowerShell: <span class="mono">iex (irm https://hermesagent.com/install.ps1)</span></td></tr>
+      <tr><td><strong>macOS 13+ (Apple Silicon)</strong></td><td>DMG from hermesagent.com</td><td>Open the DMG and move <span class="mono">Hermes Agent.app</span> to Applications.</td></tr>
+      <tr><td><strong>Linux</strong></td><td>AppImage, or the source script</td><td>Make the AppImage executable and run it; or <span class="mono">curl -fsSL https://hermesagent.com/install.sh | bash</span></td></tr>
+      <tr><td><strong>Any / source</strong></td><td>Git source install</td><td>Needs Git, curl, tar, and SHA-256 utilities. The script bootstraps Python/Node through its package manager.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Windows install layout.</strong> A source install puts the code in <span class="mono">%LOCALAPPDATA%\hermes\hermes-agent\</span>, the launcher in <span class="mono">%LOCALAPPDATA%\hermes\bin\</span>, and your data (config, sessions, secrets) in <span class="mono">%LOCALAPPDATA%\hermes\</span>. A desktop bundle keeps its own data directory. If <span class="mono">hermes</span> is not found after install, reopen the terminal and check the launcher directory is on <span class="mono">PATH</span>.
+  </div>
+
+  <h3>2. Run it</h3>
+  <ol class="steps">
+    <li>Open a terminal (PowerShell on Windows) and type <span class="mono">hermes</span> for the interactive chat, or <span class="mono">hermes desktop</span> for the native desktop app.</li>
+    <li>Run <span class="mono">hermes setup</span> for the guided first-run wizard, or <span class="mono">hermes model</span> to choose a provider and model.</li>
+    <li>Run <span class="mono">hermes doctor</span> to check installation, credentials, and connectivity.</li>
+    <li>Use <span class="mono">hermes chat -q "your question"</span> for a single non-interactive query, and <span class="mono">hermes --help</span> for the full command list.</li>
+  </ol>
+
+  <h3>3. Connect it to an external endpoint</h3>
+  <p>There are two common meanings of “external endpoint.” Use the first for an external LLM API; use the second if you want the desktop app to talk to a Hermes gateway running on another machine.</p>
+
+  <h4>A. Point Hermes at an external model endpoint (OpenAI-compatible)</h4>
+  <p>The safest path is the wizard: run <span class="mono">hermes model</span>, choose <strong>Custom Endpoint</strong> (or the provider that matches your service), then enter the base URL, API key, and model ID. The wizard writes the correct config for you.</p>
+  <p>If you prefer to edit <span class="mono">config.yaml</span> directly, the shape is a <span class="mono">providers</span> entry plus a default model. Example for an OpenAI-compatible endpoint:</p>
+  <pre><code>providers:
+  my-endpoint:
+    api: https://your-endpoint.example.com/v1
+    key_env: MY_ENDPOINT_API_KEY
+    transport: chat_completions
+
+model:
+  default: your-model-id
+  provider: my-endpoint</code></pre>
+  <ul>
+    <li>Put the key in <span class="mono">%USERPROFILE%\.hermes\.env</span> as <span class="mono">MY_ENDPOINT_API_KEY=your-key</span> (or use <span class="mono">hermes config set MY_ENDPOINT_API_KEY your-key</span>). Never commit the key or put it in <span class="mono">config.yaml</span>.</li>
+    <li>For a <strong>keyless local server</strong> such as Ollama, omit the key and use <span class="mono">api: http://localhost:11434/v1</span>.</li>
+    <li>Some services use the Anthropic-compatible path instead; the docs call this out as a different <span class="mono">transport</span>.</li>
+    <li>Test with <span class="mono">hermes doctor</span>, then <span class="mono">hermes chat -q "hello"</span>. A 401 means the key is wrong/missing; a 404 on the model often means the base URL needs the correct <span class="mono">/v1</span> path or the model ID is different.</li>
+  </ul>
+
+  <h4>B. Connect the desktop app to a remote Hermes gateway</h4>
+  <p>If Hermes is already running on another machine and you want the desktop app to use it as the backend: open <strong>Settings → Machines → Add connection → Remote gateway</strong>, enter the remote URL and the session token, and save/reconnect. On a single-gateway setup you can also point a profile at its own backend from the profile rail (<strong>Connect to a remote host…</strong>). Non-interactive/CI use can set <span class="mono">HERMES_DESKTOP_REMOTE_URL</span> and <span class="mono">HERMES_DESKTOP_REMOTE_TOKEN</span>.</p>
+
+  <div class="callout dark">
+    <strong>Security note.</strong> Hermes runs commands and can read/write files on the machine it runs on. Use a dedicated profile for untrusted work, keep secrets in <span class="mono">.env</span>, and review approval prompts. Do not paste API keys into chat or commit them to a repo.
+  </div>
+
+  <h2 id="gitbook">GitBook — account, book, and publish</h2>
+  <p>GitBook is a documentation platform: it is not a host for the applications themselves. The apps stay on GitHub Pages; GitBook hosts the written guide and links to the live demos.</p>
+  <ol class="steps">
+    <li><strong>Sign up</strong> at <span class="mono">app.gitbook.com/join</span>. You can use an email account or <strong>Continue with GitHub</strong>/<strong>Continue with Google</strong>. If you use email, verify the address when the confirmation link arrives.</li>
+    <li><strong>Create an organization</strong> (or use a personal workspace), then <strong>New book</strong>.</li>
+    <li><strong>Import from GitHub</strong> and connect the repository. Choose <span class="mono">portfolio-docs</span>, the default branch, and the repo root as the documentation root. <span class="mono">README.md</span> becomes the home page and <span class="mono">SUMMARY.md</span> becomes the table of contents.</li>
+    <li><strong>Publish.</strong> GitBook builds the book and gives you a URL such as <span class="mono">https://&lt;org&gt;.gitbook.io/&lt;book&gt;</span>. Add the four live links to the home page so readers can jump from the docs to the apps.</li>
+    <li><strong>Update by pushing.</strong> Edit the Markdown in the repo, push, then sync/publish in GitBook. The screenshots in <span class="mono">assets/</span> are referenced by relative path, so they travel with the book.</li>
+  </ol>
+  <div class="callout">
+    <strong>Why I did not create the account for you.</strong> GitBook signup requires an email verification or a GitHub/Google sign-in, and I should not create an account on an email inbox I cannot access. The steps above are ready to run; if you confirm the email address you want to use, I can drive the signup form and hand you the verification step. (The guide itself is already live on GitHub Pages, so you can read it now.)
+  </div>
+
+  <h2 id="pages">GitHub Pages — deploy and update</h2>
+  <ol class="steps">
+    <li>Open the repo → <strong>Settings → Pages</strong>.</li>
+    <li>Under <strong>Build and deployment</strong>, set <strong>Source: Deploy from a branch</strong>.</li>
+    <li>Choose the default branch (<span class="mono">main</span> or <span class="mono">master</span>) and folder <strong>/ (root)</strong>, then <strong>Save</strong>.</li>
+    <li>Wait for the first build (usually under a minute; the Actions/Pages tab shows progress). The URL is <span class="mono">https://henrimety.github.io/&lt;repo&gt;/</span>.</li>
+    <li>To update: commit and push to the default branch. Pages rebuilds automatically. Hard-refresh or use a private window if you see the old version.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause / fix</th></tr></thead>
+    <tbody>
+      <tr><td>404 on the live site</td><td>Pages not enabled, wrong branch/folder, or no <span class="mono">index.html</span> at the root. Check the Pages settings and the first deployment.</td></tr>
+      <tr><td>Old version still showing</td><td>Browser cache. Hard-refresh (Ctrl/Cmd+Shift+R) or open a private window.</td></tr>
+      <tr><td>CSS/JS missing</td><td>Wrong case in a filename (GitHub Pages is case-sensitive), or a path that should be relative but starts with <span class="mono">/</span>.</td></tr>
+      <tr><td>Site loads but looks unstyled</td><td>The CSS file is not at the path the HTML expects, or the file was not pushed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="checklist">Verification checklist</h2>
+  <div class="split">
+    <div>
+      <h3>Every build</h3>
+      <ul class="checklist">
+        <li>Live URL loads without a 404.</li>
+        <li>No red errors in the browser console (open DevTools → Console).</li>
+        <li>Images/fonts load; the hero image is present.</li>
+        <li>Key interaction works: a calculator, a form, a chat, or a navigation action.</li>
+        <li>Layout holds at 390px (mobile) and 1440px (desktop).</li>
+        <li>Links point to the right live pages; the merchant app route works.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Per project</h3>
+      <ul class="checklist">
+        <li><strong>Matriot:</strong> weather + map load; a concierge action changes state; reset clears storage.</li>
+        <li><strong>NorthStar:</strong> calculator updates; quote mailto is correct; merchant tabs and test payment work; hero image loads.</li>
+        <li><strong>Ironwood:</strong> diagnostic completes; calculator updates; chat responds; contact form opens the mail client.</li>
+        <li><strong>Clearpath:</strong> a sample return produces a plausible result; print/PDF works; the simulated e-file is labelled as simulated.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <table>
+    <thead><tr><th>Problem</th><th>What to try</th></tr></thead>
+    <tbody>
+      <tr><td>Blank white page</td><td>Open the console (F12) for the error. Check the file path, a missing JS/CSS file, and that you opened the right <span class="mono">index.html</span>.</td></tr>
+      <tr><td>Page unstyled</td><td>Confirm the CSS file exists at the referenced path and the filename case matches. Reload with cache disabled.</td></tr>
+      <tr><td>Map blank (Matriot)</td><td>You need internet for OpenStreetMap tiles and the Leaflet CDN. Check the console for tile/CDN errors.</td></tr>
+      <tr><td>Weather blank (Matriot)</td><td>Check the coordinates and network access to Open-Meteo. The app should still work without it; the weather strip is the only part affected.</td></tr>
+      <tr><td>Quote form does nothing</td><td>Make sure <span class="mono">site.js</span> is loaded and your default mail app is configured. The form builds a <span class="mono">mailto:</span> link; if no mail app opens, email the address directly.</td></tr>
+      <tr><td>Contact form does nothing (Ironwood)</td><td>The form intentionally opens a pre-filled email. Check that a mail client is set as the default.</td></tr>
+      <tr><td>Pages 404 after push</td><td>Wait a minute for the build, confirm the default branch and root folder, and check the Pages deployment status.</td></tr>
+      <tr><td>Changes not visible</td><td>Hard-refresh, or check that you pushed to the branch Pages is built from.</td></tr>
+      <tr><td>Hermes: command not found</td><td>Reopen the terminal, check the launcher directory on <span class="mono">PATH</span>, and run <span class="mono">hermes doctor</span>.</td></tr>
+      <tr><td>Hermes: API key not set</td><td>Run <span class="mono">hermes model</span> to choose a provider, or set the key environment variable in <span class="mono">.env</span>.</td></tr>
+      <tr><td>Hermes: 404/401 from endpoint</td><td>Check the base URL (including <span class="mono">/v1</span>), the key, and the exact model ID. Test with <span class="mono">hermes chat -q "hello"</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout dark">
+    <strong>Backup habit.</strong> Keep the repos as the source of truth. Before a large change, commit or tag a version; optionally archive a ZIP of the folder. The live site is a build of the repo, not the other way around. If you use GitBook, treat the GitHub repo as the editable source and GitBook as the published view.
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Build it, run it, ship it, document it.</h2>
+    <p>This guide covers the four portfolio projects, GitHub Pages deployment, GitBook documentation, and Hermes Agent setup. The live apps are linked throughout; the screenshots are captures of the deployed sites.</p>
+    <p class="small" style="color:#9fb09d">Henry Emetulu · December 2026 · Static prototypes, not official property, payment, or tax products.</p>
+  </div>
+</footer>
+
+</body>
+</html>

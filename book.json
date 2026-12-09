@@ -1,0 +1,12 @@
+{
+  "title": "How to Build All Four Projects",
+  "author": "Henry Emetulu",
+  "description": "Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, and Clearpath, plus Hermes Agent setup and GitBook publishing.",
+  "root": ".",
+  "github": "henrimety/portfolio-docs",
+  "links": {
+    "bar": {
+      "GitHub": "https://github.com/henrimety/portfolio-docs"
+    }
+  }
+}
