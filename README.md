@@ -270,17 +270,24 @@ If Hermes is already running on another machine and you want the desktop app to 
 
 ---
 
-## GitBook — account, book, and publish
+## GitBook — create the site and update it
 
-GitBook is a documentation platform; it is not a host for the applications. The apps stay on GitHub Pages, and the docs link to them.
+The book is already configured: `book.json` sets the title/author/description, `SUMMARY.md` is the table of contents, and `README.md` is the home page. One-time setup:
 
-1. **Sign up** at `app.gitbook.com/join` — email (verify the address) or **Continue with GitHub/Google**.
-2. **Create an organization** (or use a personal workspace), then **New book**.
-3. **Import from GitHub**, connect the repo, and choose `portfolio-docs`, the default branch, and the repo root as the documentation root. `README.md` becomes the home page and `SUMMARY.md` becomes the table of contents.
-4. **Publish.** You get a URL such as `https://<org>.gitbook.io/<book>`. Add the four live links to the home page so readers can jump from docs to apps.
-5. **Update by pushing.** Edit the Markdown, push, then sync/publish in GitBook. Images in `assets/` are referenced by relative path and travel with the book.
+1. **Sign in.** Open <https://app.gitbook.com/join> and choose **Continue with GitHub** (fastest — `henrimety` is already your GitHub account) or create an account with an email you can verify.
+2. **Create the book.** In the workspace click **New book** → **Import from GitHub** (or **Create from GitHub**). Authorize GitBook to read your repositories, then select `henrimety/portfolio-docs`.
+3. **Point it at the right root.** Use branch `main` and the repo root `/` as the documentation root. GitBook should detect `README.md` as the home page and `SUMMARY.md` as the TOC. If it asks for a book name, use `how-to-build-all-four-projects`.
+4. **Publish.** Click **Publish** / **Sync**. The site will be at `https://<your-workspace>.gitbook.io/how-to-build-all-four-projects` (or `https://henrimety.gitbook.io/...` for a personal workspace). Add the four live links to the home page.
+5. **Update later.** Edit the Markdown in the repo, commit and push:
 
-> **Why I did not create the account for you:** GitBook signup requires email verification or a GitHub/Google sign-in, and I should not create an account on an inbox I cannot access. The steps are ready; if you confirm the email to use, the signup can be driven and you can complete verification.
+   ```bash
+   cd portfolio-docs
+   git add -A
+   git commit -m "Update docs"
+   git push
+   ```
+
+   Then open GitBook → **Sync** (or wait for the automatic sync) and **Publish**. Images in `assets/` use relative paths, so they travel with the book.
 
 ---
 
