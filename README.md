@@ -1,15 +1,15 @@
-# How to Build All Four Projects — Visual Guide
+# How to Build All Five Projects — Visual Guide
 
-A step-by-step, screenshot-driven guide to the four portfolio projects: **Matriot Guest App**, **NorthStar Payments**, **Ironwood**, and **Clearpath**. For each one you get what it is, how it is built, how to create it, how to run it locally, how to customize it, how to deploy it to GitHub Pages, and how to verify it. The guide also covers installing **Hermes Agent**, connecting it to an external model endpoint, and publishing the docs in **GitBook**.
+A step-by-step, screenshot-driven guide to the five portfolio projects: **Matriot Guest App**, **NorthStar Payments**, **Ironwood**, **Clearpath**, and **Grounded Docs**. For each one you get what it is, how it is built, how to create it, how to run it locally, how to customize it, how to deploy it where applicable, and how to verify it. The guide also covers installing **Hermes Agent**, connecting it to an external model endpoint, and publishing the docs in **GitBook**.
 
 **Live guide:** this page (GitHub Pages)  
-**Interactive apps:** [Matriot](https://henrimety.github.io/matriot-guest-app/) · [NorthStar](https://henrimety.github.io/northstar-payments/) · [NorthStar merchant app](https://henrimety.github.io/northstar-payments/merchant-app.html) · [Ironwood](https://henrimety.github.io/ironwood/) · [Clearpath](https://henrimety.github.io/tax-services-app/)
+**Interactive apps:** [Matriot](https://henrimety.github.io/matriot-guest-app/) · [NorthStar](https://henrimety.github.io/northstar-payments/) · [NorthStar merchant app](https://henrimety.github.io/northstar-payments/merchant-app.html) · [Ironwood](https://henrimety.github.io/ironwood/) · [Clearpath](https://henrimety.github.io/tax-services-app/) · [Grounded Docs repo](https://github.com/henrimety/rag-qa-lab). Start the RAG app locally to use its dashboard at `http://127.0.0.1:8000/dashboard`.
 
-> These are independent static prototypes. They are not the official Marriott app, a real payments processor, a consulting firm, or tax software. All four run without a build step; the only external services are fonts, map tiles, weather (Matriot), and the demo data baked into the apps.
+> The first four are independent static prototypes. They are not the official Marriott app, a real payments processor, a consulting firm, or tax software. All four run without a build step; the only external services are fonts, map tiles, weather (Matriot), and the demo data baked into the apps. Grounded Docs is a local Python service with a local embedding index; it is not a GitHub Pages site and can optionally use an LLM API.
 
 ---
 
-## The four projects at a glance
+## The five projects at a glance
 
 | Project | What it is | Live | Repo / branch | Stack |
 |---|---|---|---|---|
@@ -17,8 +17,9 @@ A step-by-step, screenshot-driven guide to the four portfolio projects: **Matrio
 | **NorthStar Payments** | Marketing site for a fictional interchange-plus payments company, plus a merchant app (statement, test payments, ledger, disputes, concierge). | https://henrimety.github.io/northstar-payments/ · `/merchant-app.html` | `henrimety/northstar-payments` / `master` | HTML/CSS/JS, multi-file |
 | **Ironwood** | AI & cloud consulting practice site with a scored diagnostic, cost calculator, team, FAQ, chat assistant, and contact form. | https://henrimety.github.io/ironwood/ | `henrimety/ironwood` / `main` | HTML/CSS/JS |
 | **Clearpath** | Single-file 2025 federal tax-filing UX prototype: W-2 boxes, Schedule C, deductions, Child Tax Credit, results, print/PDF, simulated e-file. | https://henrimety.github.io/tax-services-app/ | `henrimety/tax-services-app` / `master` | Single `index.html` |
+| **Grounded Docs** | Local RAG service: 8 docs/42 chunks, MiniLM + BM25/RRF retrieval, extractive or LLM answers, citations, abstention, and a corpus/retrieval/eval dashboard. | Local: start the server; dashboard `/dashboard` | `henrimety/rag-qa-lab` / `main` | FastAPI, Fastembed, NumPy, pytest |
 
-**Before you start:** a browser, VS Code or any editor, Git, and Python 3 for the local preview command. All four are static — no database, no server-side code, no build step.
+**Before you start:** a browser, VS Code or any editor, Git, and Python 3 for the local preview commands. The first four are static — no database, no server-side code, no build step. Grounded Docs needs Python 3.10+ and `uv`, runs on `127.0.0.1:8000`, and is not deployed to GitHub Pages.
 
 ---
 
@@ -27,8 +28,8 @@ A step-by-step, screenshot-driven guide to the four portfolio projects: **Matrio
 1. Work in the repo folder, not on the live site.
 2. Make one change, then run it locally before pushing.
 3. Commit with a clear message.
-4. Push to the default branch; GitHub Pages rebuilds in about 30–90 seconds.
-5. Open the live URL and verify the change.
+4. Push to the default branch. Static projects rebuild on GitHub Pages in about 30–90 seconds; the RAG service needs a restart/redeploy on its Python host.
+5. Open the live URL (or the local dashboard) and verify the change.
 
 **Local preview command** (Windows PowerShell; macOS/Linux use `python3`):
 
@@ -206,6 +207,49 @@ Search `index.html` for `2025`, `bracket`, `standardDeduction`, and `childCredit
 
 ---
 
+## 05 · Grounded Docs — RAG Assistant
+
+**Local:** http://127.0.0.1:8000 · **Dashboard:** http://127.0.0.1:8000/dashboard · **Repo:** `henrimety/rag-qa-lab` (`main`)
+
+![Grounded Docs answering with citations](assets/10-rag-hero.png)
+
+*Grounded Docs: an extractive answer with five cited passages. The dashboard adds the corpus browser, retrieval score probe, and evaluation report.*
+
+### What it is
+
+A small retrieval-augmented generation service over a fictional Kestrel Freight engineering corpus. It ingests Markdown and text, splits it into section-aware chunks, embeds the chunks with MiniLM, builds a BM25 index, fuses dense and lexical ranks with RRF, and answers only from the retrieved passages. The default offline mode returns verbatim excerpts with source chips and scores; an optional OpenAI-compatible key adds synthesized answers.
+
+The bundled corpus has 8 documents and 42 chunks. The 13-question eval has 10 answerable and 3 unanswerable cases, including abstention. The current suite has 22 passing tests and a 13/13 eval: recall@5 1.00, MRR 1.00, answer-point coverage 1.00, and answer accuracy 1.00. Those are curated smoke results, not a general benchmark.
+
+### How it is built
+
+- `app/main.py` — FastAPI routes, the assistant and dashboard pages, `/api/ask`, `/api/search`, `/api/documents`, `/api/chunks`, `/api/eval`, and `/api/reindex`.
+- `app/text.py` — Markdown-aware chunking, tokenization, and the BM25 index.
+- `app/embeddings.py` — Fastembed/ONNX MiniLM embeddings with L2-normalized vectors.
+- `app/index.py` — persistent chunk/embedding index, dense search, BM25, and RRF fusion.
+- `app/generate.py` — extractive fallback and optional LLM generation with abstention.
+- `static/index.html`, `styles.css`, `app.js` — the chat UI.
+- `static/dashboard.html`, `dashboard.css`, `dashboard.js` — the dashboard.
+- `eval/questions.json` — thirteen eval cases with expected sources and answer points.
+- `eval_runner.py` — evaluation harness and CLI.
+
+### How to create it
+
+1. Create a public repo named `rag-qa-lab`.
+2. Add the Python app, corpus, eval set, tests, and static UI. The dashboard is served by the same FastAPI app; it is not a separate project.
+3. Install and run locally: `uv venv`, install `requirements.txt`, then start `uvicorn app.main:app --host 127.0.0.1 --port 8000`. The first start downloads MiniLM and builds the index.
+4. Open the assistant at `/` and the dashboard at `/dashboard`. Use **Rebuild index** after changing `docs/`.
+5. Verify: run `python eval_runner.py` (13/13) and `python -m pytest -q` (22 passing). In the dashboard, check 8 documents/42 chunks, a retrieval result with scores, and a 13-row eval table.
+6. Optional LLM synthesis: set `RAG_LLM_API_KEY` and restart; the default remains extractive and local.
+
+**Deployment note:** GitHub Pages hosts static files, so it cannot run this Python service. Run it locally or on a host that can start a process and keep the index (or rebuild it on startup). The dashboard is served by the same FastAPI app.
+
+### Customize
+
+Add `.md` or `.txt` files under `docs/` and rebuild. Add eval cases in `eval/questions.json` with `expected_sources` and `answer_points`; include unanswerable cases. Tune `RAG_CHUNK_CHARS`, `RAG_CHUNK_OVERLAP`, `RAG_TOP_K`, and `RAG_CANDIDATE_K`. The dashboard and API are the fastest way to see the effect of a change.
+
+---
+
 ## Hermes Agent — install, run, and connect an external endpoint
 
 Hermes Agent is Nous Research's open-source agent. It runs in a terminal, as a desktop app, or on messaging surfaces, and works with many LLM providers — including any OpenAI-compatible endpoint.
@@ -276,8 +320,8 @@ The book is already configured: `book.json` sets the title/author/description, `
 
 1. **Sign in.** Open <https://app.gitbook.com/join> and choose **Continue with GitHub** (fastest — `henrimety` is already your GitHub account) or create an account with an email you can verify.
 2. **Create the book.** In the workspace click **New book** → **Import from GitHub** (or **Create from GitHub**). Authorize GitBook to read your repositories, then select `henrimety/portfolio-docs`.
-3. **Point it at the right root.** Use branch `main` and the repo root `/` as the documentation root. GitBook should detect `README.md` as the home page and `SUMMARY.md` as the TOC. If it asks for a book name, use `how-to-build-all-four-projects`.
-4. **Publish.** Click **Publish** / **Sync**. The site will be at `https://<your-workspace>.gitbook.io/how-to-build-all-four-projects` (or `https://henrimety.gitbook.io/...` for a personal workspace). Add the four live links to the home page.
+3. **Point it at the right root.** Use branch `main` and the repo root `/` as the documentation root. GitBook should detect `README.md` as the home page and `SUMMARY.md` as the TOC. If it asks for a book name, use `how-to-build-all-five-projects`.
+4. **Publish.** Click **Publish** / **Sync**. The site will be at `https://<your-workspace>.gitbook.io/how-to-build-all-five-projects` (or `https://henrimety.gitbook.io/...` for a personal workspace). Add the four live links plus the Grounded Docs repo and local dashboard URL to the home page.
 5. **Update later.** Edit the Markdown in the repo, commit and push:
 
    ```bash
@@ -302,6 +346,8 @@ The book is already configured: `book.json` sets the title/author/description, `
 | Quote form does nothing (NorthStar) | Ensure `site.js` loads and a mail app is the default; the form builds a `mailto:` link. |
 | Contact form does nothing (Ironwood) | It intentionally opens a pre-filled email; check the default mail client. |
 | Pages 404 after push | Wait a minute for the build; confirm the default branch and root folder; check the Pages deployment status. |
+| Dashboard 404 or stale data | Confirm the RAG server is running and you opened `/dashboard`; click **Rebuild index** if `docs/` changed. |
+| Retrieval looks unrelated | Check the query and the k/candidate-k values; inspect the corpus and add eval cases for the missing answer. |
 | Changes not visible | Hard-refresh, or confirm you pushed to the branch Pages builds from. |
 | Hermes: command not found | Reopen the terminal, check the launcher directory on `PATH`, run `hermes doctor`. |
 | Hermes: API key not set | Run `hermes model`, or set the key environment variable in `.env`. |

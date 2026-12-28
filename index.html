@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Build All Four Projects — Visual Guide</title>
-<meta name="description" content="Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, and Clearpath — plus how to install and connect Hermes Agent.">
+<title>How to Build All Five Projects — Visual Guide</title>
+<meta name="description" content="Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, and Grounded Docs — plus how to install and connect Hermes Agent.">
 <style>
   :root{
     --ink:#14201a; --ink2:#3d4a41; --muted:#6f7468;
@@ -103,29 +103,30 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--brass2)">Portfolio build guide · December 2026</p>
-    <h1>How to build, run, and ship all four projects — with screenshots.</h1>
-    <p class="lede">A visual, step-by-step guide to the Matriot Guest App, NorthStar Payments, Ironwood, and Clearpath: what each one is, how it is built, how to run it locally, how to change it, how to deploy it to GitHub Pages, and how to verify it. It also covers installing Hermes Agent and connecting it to an external model endpoint.</p>
+    <h1>How to build, run, and ship all five projects — with screenshots.</h1>
+    <p class="lede">A visual, step-by-step guide to the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, and Grounded Docs: what each one is, how it is built, how to run it locally, how to change it, how to deploy it, and how to verify it. It also covers installing Hermes Agent and connecting it to an external model endpoint.</p>
     <div class="hero-actions">
       <a class="btn brass" href="#systems">Jump to the projects</a>
       <a class="btn ghost" href="#hermes">Hermes Agent setup</a>
       <a class="btn ghost" href="#gitbook">GitBook steps</a>
     </div>
     <div class="hero-meta">
-      <span><i class="dot"></i> 4 projects</span>
-      <span>Static HTML · CSS · vanilla JS</span>
-      <span>No build step</span>
-      <span>Live on GitHub Pages</span>
+      <span><i class="dot"></i> 5 projects</span>
+      <span>Static HTML · CSS · vanilla JS for the four sites</span>
+      <span>Python for the RAG service</span>
+      <span>Live on GitHub Pages (four sites)</span>
     </div>
   </div>
 </header>
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#systems">The four projects</a>
+    <a href="#systems">The five projects</a>
     <a href="#matriot">01 · Matriot Guest App</a>
     <a href="#northstar">02 · NorthStar Payments</a>
     <a href="#ironwood">03 · Ironwood</a>
     <a href="#clearpath">04 · Clearpath</a>
+    <a href="#rag">05 · Grounded Docs</a>
     <a href="#hermes">Hermes Agent</a>
     <a href="#gitbook">GitBook</a>
     <a href="#pages">GitHub Pages</a>
@@ -138,10 +139,10 @@
 <div class="wrap">
 
   <div class="callout">
-    <strong>How to use this guide.</strong> Each project section follows the same shape: what you are looking at → how it is built → how to create it → how to run it → how to customize it → how to deploy it → how to verify it. The screenshots are live captures of the deployed sites, so what you see is what is shipping. Commands are for Windows PowerShell; the same commands work in macOS/Linux with minor path changes.
+    <strong>How to use this guide.</strong> Each project section follows the same shape: what you are looking at → how it is built → how to create it → how to run it → how to customize it → how to deploy it → how to verify it. The screenshots are live captures of the deployed sites or the local RAG app, so what you see is what is shipping. Commands are for Windows PowerShell; the same commands work in macOS/Linux with minor path changes.
   </div>
 
-  <h2 id="systems">The four projects at a glance</h2>
+  <h2 id="systems">The five projects at a glance</h2>
   <div class="grid cards">
     <div class="card">
       <span class="pill gold">Guest app</span>
@@ -167,10 +168,16 @@
       <p class="small">A single-file 2025 federal tax-filing UX prototype: W-2 boxes, Schedule C, interest, deductions, the Child Tax Credit, and a results/print flow with a simulated e-file.</p>
       <p class="small mono">henrimety.github.io/tax-services-app</p>
     </div>
+    <div class="card">
+      <span class="pill">RAG · local</span>
+      <h3>Grounded Docs</h3>
+      <p class="small">A local document Q&amp;A assistant: Markdown ingestion, dense + BM25 retrieval, RRF fusion, extractive or LLM answers, citations, abstention, and a corpus/retrieval/evaluation dashboard.</p>
+      <p class="small mono">github.com/henrimety/rag-qa-lab · /dashboard</p>
+    </div>
   </div>
 
   <div class="callout dark">
-    <strong>Before you start.</strong> You need a browser, a code editor (VS Code is fine), Git installed, and Python 3 installed for the local preview command. All four projects are static: there is no database, no server-side code, and no build step. The only external services are fonts, the map tiles, weather (Matriot), and the payment/demo data baked into the apps.
+    <strong>Before you start.</strong> You need a browser, a code editor (VS Code is fine), Git installed, and Python 3 installed for the local preview command. The first four projects are static: no database, server-side code, or build step. Grounded Docs is a small Python service with a local embedding index, so it runs locally or on a host that can start a process; GitHub Pages cannot host it. The first four use fonts, map tiles, weather (Matriot), and demo data; Grounded Docs uses a local model and can optionally call an LLM API.
   </div>
 
   <h2 id="matriot">01 · Matriot Guest App</h2>
@@ -393,6 +400,66 @@
     <figcaption><strong>The income and deduction flows.</strong> The app expands progressively, so the visitor only sees the questions relevant to their situation.</figcaption>
   </figure>
 
+  <h2 id="rag">05 · Grounded Docs — RAG Assistant</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">System 05 · Local RAG service</p>
+      <h3>Grounded Docs</h3>
+      <p class="muted small" style="margin:0">Local: <span class="mono">http://127.0.0.1:8000</span> · Dashboard: <span class="mono">/dashboard</span> · Repo: <span class="mono">henrimety/rag-qa-lab</span> (branch <span class="mono">main</span>)</p>
+    </div>
+    <div class="num">05</div>
+  </div>
+
+  <figure>
+    <img src="assets/10-rag-hero.png" alt="Grounded Docs answering a question with cited source passages">
+    <figcaption><strong>The assistant.</strong> An extractive answer with five cited passages. The dashboard adds the corpus browser, the retrieval score probe, and the evaluation report.</figcaption>
+  </figure>
+
+  <h3>What you are looking at</h3>
+  <p>Grounded Docs is a small retrieval-augmented generation service over a fictional Kestrel Freight engineering corpus. It ingests Markdown and text, splits it into section-aware chunks, embeds the chunks with MiniLM, builds a BM25 index, fuses dense and lexical ranks with RRF, and answers only from the retrieved passages. The default offline mode returns verbatim excerpts with source chips and scores; an optional OpenAI-compatible key adds synthesized answers. A 13-question evaluation covers ten answerable and three unanswerable cases, including abstention. The dashboard at <span class="mono">/dashboard</span> adds a document/chunk browser, a retrieval probe with per-signal scores, and the evaluation table.</p>
+
+  <h3>How it is built</h3>
+  <table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">app/main.py</td><td>FastAPI routes, the assistant and dashboard pages, <span class="mono">/api/ask</span>, <span class="mono">/api/search</span>, <span class="mono">/api/documents</span>, <span class="mono">/api/chunks</span>, <span class="mono">/api/eval</span>, and <span class="mono">/api/reindex</span>.</td></tr>
+      <tr><td class="mono">app/text.py</td><td>Markdown-aware chunking, tokenization, and the BM25 index.</td></tr>
+      <tr><td class="mono">app/embeddings.py</td><td>Fastembed/ONNX MiniLM embeddings with L2-normalized vectors.</td></tr>
+      <tr><td class="mono">app/index.py</td><td>Persistent chunk/embedding index, dense search, BM25, and RRF fusion.</td></tr>
+      <tr><td class="mono">app/generate.py</td><td>Extractive fallback and optional LLM generation with abstention.</td></tr>
+      <tr><td class="mono">static/</td><td>The chat UI and the dashboard (HTML/CSS/JS).</td></tr>
+      <tr><td class="mono">eval/questions.json</td><td>Thirteen eval cases with expected sources and answer points.</td></tr>
+      <tr><td class="mono">eval_runner.py</td><td>Evaluation harness and CLI.</td></tr>
+    </tbody>
+  </table>
+  <p>The bundled corpus has 8 documents and 42 chunks. The current suite has 22 passing tests and a 13/13 eval: recall@5 1.00, MRR 1.00, answer-point coverage 1.00, and answer accuracy 1.00, including abstention. Those are curated smoke results, not a general benchmark.</p>
+
+  <h3>How to create it</h3>
+  <ol class="steps">
+    <li><strong>Create a public repo</strong> named <span class="mono">rag-qa-lab</span>.</li>
+    <li><strong>Add the Python app, corpus, eval set, tests, and static UI.</strong> The dashboard is served by the same FastAPI app; it is not a separate project.</li>
+    <li><strong>Install and run locally.</strong> Use <span class="mono">uv venv</span>, install <span class="mono">requirements.txt</span>, then start <span class="mono">uvicorn app.main:app --host 127.0.0.1 --port 8000</span>. The first start downloads MiniLM and builds the index.</li>
+    <li><strong>Open the assistant and the dashboard.</strong> The assistant is <span class="mono">/</span>; the dashboard is <span class="mono">/dashboard</span>. Use <strong>Rebuild index</strong> after changing <span class="mono">docs/</span>.</li>
+    <li><strong>Verify.</strong> Run <span class="mono">python eval_runner.py</span> (13/13) and <span class="mono">python -m pytest -q</span> (22 passing). In the dashboard, check 8 documents/42 chunks, a retrieval result with scores, and a 13-row eval table.</li>
+    <li><strong>Optional LLM synthesis.</strong> Set <span class="mono">RAG_LLM_API_KEY</span> and restart; the default remains extractive and local.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Deployment note.</strong> GitHub Pages hosts static files, so it cannot run this Python service. Run it locally or on a host that can start a process and keep the index (or rebuild it on startup). The dashboard is served by the same FastAPI app.
+  </div>
+
+  <h3>Run it, deploy it, verify it — in one line each</h3>
+  <ul>
+    <li><strong>Run:</strong> <span class="mono">uvicorn app.main:app --host 127.0.0.1 --port 8000</span>, then open <span class="mono">/dashboard</span>.</li>
+    <li><strong>Deploy:</strong> use a Python-capable host with a persistent index or a startup rebuild; GitHub Pages is not suitable.</li>
+    <li><strong>Verify:</strong> 22 tests pass, the eval is 13/13, the dashboard shows 8 documents/42 chunks, retrieval returns scored hits, and the eval table has 13 rows.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Where to customise.</strong> Add <span class="mono">.md</span> or <span class="mono">.txt</span> files under <span class="mono">docs/</span> and rebuild. Add eval cases in <span class="mono">eval/questions.json</span> with <span class="mono">expected_sources</span> and <span class="mono">answer_points</span>; include unanswerable cases. Tune <span class="mono">RAG_CHUNK_CHARS</span>, <span class="mono">RAG_CHUNK_OVERLAP</span>, <span class="mono">RAG_TOP_K</span>, and <span class="mono">RAG_CANDIDATE_K</span>. The dashboard and API are the fastest way to see the effect of a change.
+  </div>
+
   <h2 id="hermes">Install, run, and connect Hermes Agent</h2>
 
   <div class="system-head">
@@ -461,7 +528,7 @@ model:
     <li><strong>Sign up</strong> at <span class="mono">app.gitbook.com/join</span>. You can use an email account or <strong>Continue with GitHub</strong>/<strong>Continue with Google</strong>. If you use email, verify the address when the confirmation link arrives.</li>
     <li><strong>Create an organization</strong> (or use a personal workspace), then <strong>New book</strong>.</li>
     <li><strong>Import from GitHub</strong> and connect the repository. Choose <span class="mono">portfolio-docs</span>, the default branch, and the repo root as the documentation root. <span class="mono">README.md</span> becomes the home page and <span class="mono">SUMMARY.md</span> becomes the table of contents.</li>
-    <li><strong>Publish.</strong> GitBook builds the book and gives you a URL such as <span class="mono">https://&lt;org&gt;.gitbook.io/&lt;book&gt;</span>. Add the four live links to the home page so readers can jump from the docs to the apps.</li>
+    <li><strong>Publish.</strong> GitBook builds the book and gives you a URL such as <span class="mono">https://&lt;org&gt;.gitbook.io/&lt;book&gt;</span>. Add the four live links plus the Grounded Docs repo and dashboard URL to the home page so readers can jump from the docs to the apps and the RAG service.</li>
     <li><strong>Update by pushing.</strong> Edit the Markdown in the repo, push, then sync/publish in GitBook. The screenshots in <span class="mono">assets/</span> are referenced by relative path, so they travel with the book.</li>
   </ol>
   <div class="callout">
@@ -506,6 +573,7 @@ model:
         <li><strong>NorthStar:</strong> calculator updates; quote mailto is correct; merchant tabs and test payment work; hero image loads.</li>
         <li><strong>Ironwood:</strong> diagnostic completes; calculator updates; chat responds; contact form opens the mail client.</li>
         <li><strong>Clearpath:</strong> a sample return produces a plausible result; print/PDF works; the simulated e-file is labelled as simulated.</li>
+        <li><strong>Grounded Docs:</strong> the dashboard shows 8 documents/42 chunks; a retrieval query returns scored hits; the eval table has 13 rows and 13/13.</li>
       </ul>
     </div>
   </div>
@@ -538,8 +606,8 @@ model:
 <footer>
   <div class="wrap">
     <h2>Build it, run it, ship it, document it.</h2>
-    <p>This guide covers the four portfolio projects, GitHub Pages deployment, GitBook documentation, and Hermes Agent setup. The live apps are linked throughout; the screenshots are captures of the deployed sites.</p>
-    <p class="small" style="color:#9fb09d">Henry Emetulu · December 2026 · Static prototypes, not official property, payment, or tax products.</p>
+    <p>This guide covers the five portfolio projects, GitHub Pages deployment, GitBook documentation, and Hermes Agent setup. The live apps are linked throughout; the screenshots are captures of the deployed sites and the local RAG app.</p>
+    <p class="small" style="color:#9fb09d">Henry Emetulu · December 2026 · Static prototypes and a local RAG service, not official property, payment, or tax products.</p>
   </div>
 </footer>
 
