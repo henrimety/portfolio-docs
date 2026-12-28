@@ -1,15 +1,15 @@
-# How to Build All Five Projects — Visual Guide
+# How to Build All Six Projects — Visual Guide
 
-A step-by-step, screenshot-driven guide to the five portfolio projects: **Matriot Guest App**, **NorthStar Payments**, **Ironwood**, **Clearpath**, and **Grounded Docs**. For each one you get what it is, how it is built, how to create it, how to run it locally, how to customize it, how to deploy it where applicable, and how to verify it. The guide also covers installing **Hermes Agent**, connecting it to an external model endpoint, and publishing the docs in **GitBook**.
+A step-by-step, screenshot-driven guide to the six portfolio projects: **Matriot Guest App**, **NorthStar Payments**, **Ironwood**, **Clearpath**, **Grounded Docs**, and **Agent City**. For each one you get what it is, how it is built, how to create it, how to run it locally, how to customize it, how to deploy it where applicable, and how to verify it. The guide also covers installing **Hermes Agent**, connecting it to an external model endpoint, and publishing the docs in **GitBook**.
 
-**Live guide:** this page (GitHub Pages)  
-**Interactive apps:** [Matriot](https://henrimety.github.io/matriot-guest-app/) · [NorthStar](https://henrimety.github.io/northstar-payments/) · [NorthStar merchant app](https://henrimety.github.io/northstar-payments/merchant-app.html) · [Ironwood](https://henrimety.github.io/ironwood/) · [Clearpath](https://henrimety.github.io/tax-services-app/) · [Grounded Docs repo](https://github.com/henrimety/rag-qa-lab). Start the RAG app locally to use its dashboard at `http://127.0.0.1:8000/dashboard`.
+**Live guide:** this page (GitHub Pages)
+**Interactive apps:** [Matriot](https://henrimety.github.io/matriot-guest-app/) · [NorthStar](https://henrimety.github.io/northstar-payments/) · [NorthStar merchant app](https://henrimety.github.io/northstar-payments/merchant-app.html) · [Ironwood](https://henrimety.github.io/ironwood/) · [Clearpath](https://henrimety.github.io/tax-services-app/) · [Grounded Docs repo](https://github.com/henrimety/rag-qa-lab) · [Agent City](https://henrimety.github.io/agent-city/). Start the RAG app locally to use its dashboard at `http://127.0.0.1:8000/dashboard`.
 
-> The first four are independent static prototypes. They are not the official Marriott app, a real payments processor, a consulting firm, or tax software. All four run without a build step; the only external services are fonts, map tiles, weather (Matriot), and the demo data baked into the apps. Grounded Docs is a local Python service with a local embedding index; it is not a GitHub Pages site and can optionally use an LLM API.
+> The first five are independent static prototypes. They are not the official Marriott app, a real payments processor, a consulting firm, tax software, or a real city simulation. All five run without a build step; the only external services are fonts, map tiles, weather (Matriot), and the demo data baked into the apps. Grounded Docs is a local Python service with a local embedding index; it is not a GitHub Pages site and can optionally use an LLM API.
 
 ---
 
-## The five projects at a glance
+## The six projects at a glance
 
 | Project | What it is | Live | Repo / branch | Stack |
 |---|---|---|---|---|
@@ -18,8 +18,9 @@ A step-by-step, screenshot-driven guide to the five portfolio projects: **Matrio
 | **Ironwood** | AI & cloud consulting practice site with a scored diagnostic, cost calculator, team, FAQ, chat assistant, and contact form. | https://henrimety.github.io/ironwood/ | `henrimety/ironwood` / `main` | HTML/CSS/JS |
 | **Clearpath** | Single-file 2025 federal tax-filing UX prototype: W-2 boxes, Schedule C, deductions, Child Tax Credit, results, print/PDF, simulated e-file. | https://henrimety.github.io/tax-services-app/ | `henrimety/tax-services-app` / `master` | Single `index.html` |
 | **Grounded Docs** | Local RAG service: 8 docs/42 chunks, MiniLM + BM25/RRF retrieval, extractive or LLM answers, citations, abstention, and a corpus/retrieval/eval dashboard. | Local: start the server; dashboard `/dashboard` | `henrimety/rag-qa-lab` / `main` | FastAPI, Fastembed, NumPy, pytest |
+| **Agent City** | A Three.js city of 11 project buildings, 12 backdrop blocks, 34 file cars, traffic, four public places, and day/night lighting. | https://henrimety.github.io/agent-city/ | `henrimety/agent-city` / `main` | Single HTML + vendored three.min.js |
 
-**Before you start:** a browser, VS Code or any editor, Git, and Python 3 for the local preview commands. The first four are static — no database, no server-side code, no build step. Grounded Docs needs Python 3.10+ and `uv`, runs on `127.0.0.1:8000`, and is not deployed to GitHub Pages.
+**Before you start:** a browser, VS Code or any editor, Git, and Python 3 for the local preview commands. The first five are static — no database, no server-side code, no build step. Grounded Docs needs Python 3.10+ and `uv`, runs on `127.0.0.1:8000`, and is not deployed to GitHub Pages.
 
 ---
 
@@ -250,6 +251,40 @@ Add `.md` or `.txt` files under `docs/` and rebuild. Add eval cases in `eval/que
 
 ---
 
+## 06 · Agent City — A City of Builds
+
+**Live:** https://henrimety.github.io/agent-city/ · **Repo:** `henrimety/agent-city` (`main`)
+
+![Agent City](assets/11-agent-city-hero.png)
+
+*Agent City: a 3D city of eleven project buildings, a backdrop of city blocks, a plaza, park, market, transit stop, and traffic. Each file is a color-coded car parked in front of its building.*
+
+### What it is
+A single-file Three.js prototype that turns a list of projects into a small working city. Eleven project buildings stand in a row, with a backdrop of twelve city blocks behind them; Union Plaza, Riverside Park, Market Row, and a transit stop fill the foreground. Every project file is a car with a name tag, painted in its building's color and parked in its own spot. A separate traffic mix of sedans, vans, a truck, and a bus runs along the street.
+
+The scene runs a day/night cycle with streetlights, window lights, headlights, and taillights. It includes shadows, canvas-generated signs, and procedural buildings rather than external models. Drag the canvas to look around and scroll to zoom. It is a visual prototype of a portfolio, not a simulation of a real city or traffic system.
+
+### How it is built
+- `agent-city.html` — the whole app: HTML, CSS, vanilla JavaScript, and a vendored three.min.js (three@0.128 UMD).
+- `README.md` — run notes and the build inventory.
+- `three.min.js` — the Three.js runtime, pinned locally so the page works from `file://` without a network call.
+
+The buildings use a shared material set, glass fronts, window grids, awnings, doors, balconies, roof tanks/vents/antennas, and canvas-generated name signs. The file cars are simple models with glass, wheels, headlights, and taillights; the traffic adds vans and a truck. Places include a fountain, benches, planters, trees, a pond, market stalls, bus shelters, a crosswalk, and a stop sign. The camera is a custom spherical orbit with drag and wheel zoom.
+
+### How to create it
+1. Create a public repo named `agent-city`.
+2. Add `agent-city.html`, `README.md`, and `three.min.js` at the root.
+3. Open `agent-city.html` directly, or run `python3 -m http.server 8000` and open `http://localhost:8000/`.
+4. Verify: 11 project buildings, 12 backdrop blocks, 34 file cars parked, 0 color mismatches, 11 traffic vehicles plus a bus, and 4 places; check that drag, scroll-zoom, and building clicks work.
+5. Deploy: **Settings → Pages → main / (root) → Save**.
+
+**Deployment note:** GitHub Pages serves the static single file; there is no backend. The scene and traffic run entirely in the browser.
+
+### Customize
+Search `PROJECTS` for building names, colors, districts, files, and tasks; the `heights` array controls the project-row heights. `PLACES` controls the four place cards. `trafficColors` and `trafficZ` control the traffic mix. `camState` holds the orbit target, radius, and angles. Keep the counts in this guide and the README in sync with the data.
+
+---
+
 ## Hermes Agent — install, run, and connect an external endpoint
 
 Hermes Agent is Nous Research's open-source agent. It runs in a terminal, as a desktop app, or on messaging surfaces, and works with many LLM providers — including any OpenAI-compatible endpoint.
@@ -321,7 +356,7 @@ The book is already configured: `book.json` sets the title/author/description, `
 1. **Sign in.** Open <https://app.gitbook.com/join> and choose **Continue with GitHub** (fastest — `henrimety` is already your GitHub account) or create an account with an email you can verify.
 2. **Create the book.** In the workspace click **New book** → **Import from GitHub** (or **Create from GitHub**). Authorize GitBook to read your repositories, then select `henrimety/portfolio-docs`.
 3. **Point it at the right root.** Use branch `main` and the repo root `/` as the documentation root. GitBook should detect `README.md` as the home page and `SUMMARY.md` as the TOC. If it asks for a book name, use `how-to-build-all-five-projects`.
-4. **Publish.** Click **Publish** / **Sync**. The site will be at `https://<your-workspace>.gitbook.io/how-to-build-all-five-projects` (or `https://henrimety.gitbook.io/...` for a personal workspace). Add the four live links plus the Grounded Docs repo and local dashboard URL to the home page.
+4. **Publish.** Click **Publish** / **Sync**. The site will be at `https://<your-workspace>.gitbook.io/how-to-build-all-five-projects` (or `https://henrimety.gitbook.io/...` for a personal workspace). Add the five live links plus the Grounded Docs repo and local dashboard URL to the home page.
 5. **Update later.** Edit the Markdown in the repo, commit and push:
 
    ```bash

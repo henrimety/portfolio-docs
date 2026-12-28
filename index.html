@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Build All Five Projects — Visual Guide</title>
-<meta name="description" content="Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, and Grounded Docs — plus how to install and connect Hermes Agent.">
+<title>How to Build All Six Projects — Visual Guide</title>
+<meta name="description" content="Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, Grounded Docs, and Agent City — plus how to install and connect Hermes Agent.">
 <style>
   :root{
     --ink:#14201a; --ink2:#3d4a41; --muted:#6f7468;
@@ -103,30 +103,32 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--brass2)">Portfolio build guide · December 2026</p>
-    <h1>How to build, run, and ship all five projects — with screenshots.</h1>
-    <p class="lede">A visual, step-by-step guide to the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, and Grounded Docs: what each one is, how it is built, how to run it locally, how to change it, how to deploy it, and how to verify it. It also covers installing Hermes Agent and connecting it to an external model endpoint.</p>
+    <h1>How to build, run, and ship all six projects — with screenshots.</h1>
+    <p class="lede">A visual, step-by-step guide to the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, Grounded Docs, and Agent City: what each one is, how it is built, how to run it locally, how to change it, how to deploy it, and how to verify it. It also covers installing Hermes Agent and connecting it to an external model endpoint.</p>
     <div class="hero-actions">
       <a class="btn brass" href="#systems">Jump to the projects</a>
       <a class="btn ghost" href="#hermes">Hermes Agent setup</a>
       <a class="btn ghost" href="#gitbook">GitBook steps</a>
     </div>
     <div class="hero-meta">
-      <span><i class="dot"></i> 5 projects</span>
-      <span>Static HTML · CSS · vanilla JS for the four sites</span>
+      <span><i class="dot"></i> 6 projects</span>
+      <span>Static HTML · CSS · vanilla JS for the five sites</span>
+      <span>Three.js for the city</span>
       <span>Python for the RAG service</span>
-      <span>Live on GitHub Pages (four sites)</span>
+      <span>Live on GitHub Pages (five sites)</span>
     </div>
   </div>
 </header>
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#systems">The five projects</a>
+    <a href="#systems">The six projects</a>
     <a href="#matriot">01 · Matriot Guest App</a>
     <a href="#northstar">02 · NorthStar Payments</a>
     <a href="#ironwood">03 · Ironwood</a>
     <a href="#clearpath">04 · Clearpath</a>
     <a href="#rag">05 · Grounded Docs</a>
+    <a href="#agent-city">06 · Agent City</a>
     <a href="#hermes">Hermes Agent</a>
     <a href="#gitbook">GitBook</a>
     <a href="#pages">GitHub Pages</a>
@@ -142,7 +144,7 @@
     <strong>How to use this guide.</strong> Each project section follows the same shape: what you are looking at → how it is built → how to create it → how to run it → how to customize it → how to deploy it → how to verify it. The screenshots are live captures of the deployed sites or the local RAG app, so what you see is what is shipping. Commands are for Windows PowerShell; the same commands work in macOS/Linux with minor path changes.
   </div>
 
-  <h2 id="systems">The five projects at a glance</h2>
+  <h2 id="systems">The six projects at a glance</h2>
   <div class="grid cards">
     <div class="card">
       <span class="pill gold">Guest app</span>
@@ -174,10 +176,16 @@
       <p class="small">A local document Q&amp;A assistant: Markdown ingestion, dense + BM25 retrieval, RRF fusion, extractive or LLM answers, citations, abstention, and a corpus/retrieval/evaluation dashboard.</p>
       <p class="small mono">github.com/henrimety/rag-qa-lab · /dashboard</p>
     </div>
+    <div class="card">
+      <span class="pill gold">City · Three.js</span>
+      <h3>Agent City</h3>
+      <p class="small">A small interactive city where eleven project builds become colored buildings and every file becomes a color-coded car. It includes a plaza, park, market, transit stop, traffic, day/night lighting, and drag/scroll camera controls.</p>
+      <p class="small mono">henrimety.github.io/agent-city</p>
+    </div>
   </div>
 
   <div class="callout dark">
-    <strong>Before you start.</strong> You need a browser, a code editor (VS Code is fine), Git installed, and Python 3 installed for the local preview command. The first four projects are static: no database, server-side code, or build step. Grounded Docs is a small Python service with a local embedding index, so it runs locally or on a host that can start a process; GitHub Pages cannot host it. The first four use fonts, map tiles, weather (Matriot), and demo data; Grounded Docs uses a local model and can optionally call an LLM API.
+    <strong>Before you start.</strong> You need a browser, a code editor (VS Code is fine), Git installed, and Python 3 installed for the local preview command. The first five projects are static: no database, server-side code, or build step. Grounded Docs is a small Python service with a local embedding index, so it runs locally or on a host that can start a process; GitHub Pages cannot host it. The first four use fonts, map tiles, weather (Matriot), and demo data. Agent City is a self-contained Three.js scene with no network dependency. Grounded Docs uses a local model and can optionally call an LLM API.
   </div>
 
   <h2 id="matriot">01 · Matriot Guest App</h2>
@@ -460,6 +468,54 @@
     <strong>Where to customise.</strong> Add <span class="mono">.md</span> or <span class="mono">.txt</span> files under <span class="mono">docs/</span> and rebuild. Add eval cases in <span class="mono">eval/questions.json</span> with <span class="mono">expected_sources</span> and <span class="mono">answer_points</span>; include unanswerable cases. Tune <span class="mono">RAG_CHUNK_CHARS</span>, <span class="mono">RAG_CHUNK_OVERLAP</span>, <span class="mono">RAG_TOP_K</span>, and <span class="mono">RAG_CANDIDATE_K</span>. The dashboard and API are the fastest way to see the effect of a change.
   </div>
 
+  <h2 id="agent-city">06 · Agent City — A City of Builds</h2>
+
+  <div class="system-head">
+    <div>
+      <p class="eyebrow">System 06 · Three.js city</p>
+      <h3>Agent City</h3>
+      <p class="muted small" style="margin:0">Live: <a href="https://henrimety.github.io/agent-city/">henrimety.github.io/agent-city</a> · Repo: <span class="mono">henrimety/agent-city</span> (branch <span class="mono">main</span>)</p>
+    </div>
+    <div class="num">06</div>
+  </div>
+
+  <figure>
+    <img src="assets/11-agent-city-hero.png" alt="Agent City showing colored project buildings, a plaza, park, market, transit stop, and traffic">
+    <figcaption><strong>The city.</strong> Eleven project buildings, a backdrop of city blocks, a plaza, park, market, transit stop, and traffic. Each file car is painted in its building's color and parked in its own spot.</figcaption>
+  </figure>
+
+  <h3>What you are looking at</h3>
+  <p>Agent City is a single-file Three.js prototype that turns a list of projects into a small working city. Eleven project buildings stand in a row, with a backdrop of twelve city blocks behind them; Union Plaza, Riverside Park, Market Row, and a transit stop fill the foreground. Every project file is a car with a name tag, painted in its building's color and parked in its own spot. A separate traffic mix of sedans, vans, a truck, and a bus runs along the street.</p>
+  <p>The scene runs a day/night cycle with streetlights, window lights, headlights, and taillights. It includes shadows, canvas-generated signs, and procedural buildings rather than external models. Drag the canvas to look around and scroll to zoom. It is a visual prototype of a portfolio, not a simulation of a real city or traffic system.</p>
+
+  <h3>How it is built</h3>
+  <table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">agent-city.html</td><td>The whole app: HTML, CSS, vanilla JavaScript, the project/build data, the 3D scene, traffic, day/night lighting, and the camera controls.</td></tr>
+      <tr><td class="mono">README.md</td><td>Run notes, build inventory, and verification counts.</td></tr>
+      <tr><td class="mono">three.min.js</td><td>The Three.js runtime, pinned locally so the page works from <span class="mono">file://</span> without a network call.</td></tr>
+    </tbody>
+  </table>
+  <p>The buildings use a shared material set, glass fronts, window grids, awnings, doors, balconies, roof tanks/vents/antennas, and canvas-generated name signs. The file cars are simple models with glass, wheels, headlights, and taillights; the traffic adds vans and a truck. Places include a fountain, benches, planters, trees, a pond, market stalls, bus shelters, a crosswalk, and a stop sign. The camera is a custom spherical orbit with drag and wheel zoom.</p>
+
+  <h3>How to create it</h3>
+  <ol class="steps">
+    <li><strong>Create a public repo</strong> named <span class="mono">agent-city</span>.</li>
+    <li><strong>Add <span class="mono">agent-city.html</span>, <span class="mono">README.md</span>, and <span class="mono">three.min.js</span></strong> at the root.</li>
+    <li><strong>Run it locally</strong> by opening <span class="mono">agent-city.html</span> directly, or with <span class="mono">python3 -m http.server 8000</span> and opening <span class="mono">http://localhost:8000/</span>.</li>
+    <li><strong>Verify.</strong> Check 11 project buildings, 12 backdrop blocks, 34 file cars parked, 0 color mismatches, 11 traffic vehicles plus a bus, and 4 places; confirm drag, scroll-zoom, and building clicks work.</li>
+    <li><strong>Deploy</strong> with <strong>Settings → Pages → main / (root) → Save</strong>.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Deployment note.</strong> GitHub Pages serves the static single file; there is no backend. The scene and traffic run entirely in the browser.
+  </div>
+
+  <div class="callout">
+    <strong>Where to customise.</strong> Search <span class="mono">PROJECTS</span> for building names, colors, districts, files, and tasks; the <span class="mono">heights</span> array controls the project-row heights. <span class="mono">PLACES</span> controls the four place cards. <span class="mono">trafficColors</span> and <span class="mono">trafficZ</span> control the traffic mix. <span class="mono">camState</span> holds the orbit target, radius, and angles. Keep the counts in this guide and the README in sync with the data.
+  </div>
+
   <h2 id="hermes">Install, run, and connect Hermes Agent</h2>
 
   <div class="system-head">
@@ -528,7 +584,7 @@ model:
     <li><strong>Sign up</strong> at <span class="mono">app.gitbook.com/join</span>. You can use an email account or <strong>Continue with GitHub</strong>/<strong>Continue with Google</strong>. If you use email, verify the address when the confirmation link arrives.</li>
     <li><strong>Create an organization</strong> (or use a personal workspace), then <strong>New book</strong>.</li>
     <li><strong>Import from GitHub</strong> and connect the repository. Choose <span class="mono">portfolio-docs</span>, the default branch, and the repo root as the documentation root. <span class="mono">README.md</span> becomes the home page and <span class="mono">SUMMARY.md</span> becomes the table of contents.</li>
-    <li><strong>Publish.</strong> GitBook builds the book and gives you a URL such as <span class="mono">https://&lt;org&gt;.gitbook.io/&lt;book&gt;</span>. Add the four live links plus the Grounded Docs repo and dashboard URL to the home page so readers can jump from the docs to the apps and the RAG service.</li>
+    <li><strong>Publish.</strong> GitBook builds the book and gives you a URL such as <span class="mono">https://&lt;org&gt;.gitbook.io/&lt;book&gt;</span>. Add the five live links plus the Grounded Docs repo and dashboard URL to the home page so readers can jump from the docs to the apps and the RAG service.</li>
     <li><strong>Update by pushing.</strong> Edit the Markdown in the repo, push, then sync/publish in GitBook. The screenshots in <span class="mono">assets/</span> are referenced by relative path, so they travel with the book.</li>
   </ol>
   <div class="callout">
@@ -574,6 +630,7 @@ model:
         <li><strong>Ironwood:</strong> diagnostic completes; calculator updates; chat responds; contact form opens the mail client.</li>
         <li><strong>Clearpath:</strong> a sample return produces a plausible result; print/PDF works; the simulated e-file is labelled as simulated.</li>
         <li><strong>Grounded Docs:</strong> the dashboard shows 8 documents/42 chunks; a retrieval query returns scored hits; the eval table has 13 rows and 13/13.</li>
+        <li><strong>Agent City:</strong> 11 project buildings, 12 backdrop blocks, 34 parked file cars, 0 color mismatches, traffic and bus present, and drag/zoom/click working.</li>
       </ul>
     </div>
   </div>
@@ -589,6 +646,7 @@ model:
       <tr><td>Quote form does nothing</td><td>Make sure <span class="mono">site.js</span> is loaded and your default mail app is configured. The form builds a <span class="mono">mailto:</span> link; if no mail app opens, email the address directly.</td></tr>
       <tr><td>Contact form does nothing (Ironwood)</td><td>The form intentionally opens a pre-filled email. Check that a mail client is set as the default.</td></tr>
       <tr><td>Pages 404 after push</td><td>Wait a minute for the build, confirm the default branch and root folder, and check the Pages deployment status.</td></tr>
+      <tr><td>3D city blank</td><td>Check the browser console for WebGL errors and enable hardware acceleration; the city needs a WebGL-capable browser.</td></tr>
       <tr><td>Changes not visible</td><td>Hard-refresh, or check that you pushed to the branch Pages is built from.</td></tr>
       <tr><td>Hermes: command not found</td><td>Reopen the terminal, check the launcher directory on <span class="mono">PATH</span>, and run <span class="mono">hermes doctor</span>.</td></tr>
       <tr><td>Hermes: API key not set</td><td>Run <span class="mono">hermes model</span> to choose a provider, or set the key environment variable in <span class="mono">.env</span>.</td></tr>
@@ -606,7 +664,7 @@ model:
 <footer>
   <div class="wrap">
     <h2>Build it, run it, ship it, document it.</h2>
-    <p>This guide covers the five portfolio projects, GitHub Pages deployment, GitBook documentation, and Hermes Agent setup. The live apps are linked throughout; the screenshots are captures of the deployed sites and the local RAG app.</p>
+    <p>This guide covers the six portfolio projects, GitHub Pages deployment, GitBook documentation, and Hermes Agent setup. The live apps are linked throughout; the screenshots are captures of the deployed sites and the local RAG app.</p>
     <p class="small" style="color:#9fb09d">Henry Emetulu · December 2026 · Static prototypes and a local RAG service, not official property, payment, or tax products.</p>
   </div>
 </footer>

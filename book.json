@@ -1,7 +1,7 @@
 {
-  "title": "How to Build All Five Projects",
+  "title": "How to Build All Six Projects",
   "author": "Henry Emetulu",
-  "description": "Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, and Grounded Docs, plus Hermes Agent setup and GitBook publishing.",
+  "description": "Step-by-step, visual instructions for the Matriot Guest App, NorthStar Payments, Ironwood, Clearpath, Grounded Docs, and Agent City, plus Hermes Agent setup and GitBook publishing.",
   "root": ".",
   "github": "henrimety/portfolio-docs",
   "links": {
